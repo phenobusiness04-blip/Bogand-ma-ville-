@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#087443">
+<title>Bogandé – Ma Ville</title>
+<style>
+:root{--g:#087443;--y:#f5c400;--r:#d62828;--bg:#eef1f4;--card:#fff;--ink:#17202a;--muted:#667085;--line:#e6e9ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,#075c37,#0b8c50);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:fadeOut .6s ease 2.5s forwards}
+#splash .mark{font-size:64px;animation:pop 1s ease infinite alternate}#splash h1{margin:10px 0 4px;font-size:28px;letter-spacing:1px}#splash strong{color:var(--y);font-size:19px}#splash small{margin-top:28px;color:#e5f5ec}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1.08)}}@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+header{background:#fff;position:sticky;top:0;z-index:20;padding:10px 13px;box-shadow:0 1px 5px #0001}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{font-size:21px;font-weight:900;color:var(--g)}.brand span{color:var(--r)}
+.header-actions{display:flex;gap:7px}.round{width:38px;height:38px;border:0;border-radius:50%;background:#eef1f4;font-size:18px}
+.search{width:100%;margin-top:9px;padding:11px 15px;border:0;border-radius:22px;background:#f0f2f5;outline:none}
+nav{display:flex;justify-content:space-around;background:#fff;position:sticky;top:102px;z-index:19;border-bottom:1px solid var(--line)}
+nav button{border:0;background:white;color:#59616b;font-size:20px;padding:11px 12px;flex:1;border-bottom:3px solid transparent}
+nav button.active{color:var(--g);border-color:var(--g)}
+main{max-width:680px;margin:auto;padding:10px}.page{display:none}.page.active{display:block}
+.card{background:var(--card);border-radius:13px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px #0000000b}
+h2{font-size:19px;margin:4px 0 12px}h3{font-size:16px;margin:4px 0 8px}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}
+.avatar{width:43px;height:43px;border-radius:50%;background:#dcefe5;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:22px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.btn{border:0;border-radius:8px;background:var(--g);color:#fff;padding:10px 13px;font-weight:700}.btn.gray{background:#edf0f2;color:#29313a}.btn.red{background:var(--r)}.btn.yellow{background:var(--y);color:#222}.full{width:100%}
+input[type=text],input[type=password],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px;border:1px solid #e0e4e8;border-radius:9px;margin:5px 0;background:#fff;outline-color:var(--g)}
+textarea{min-height:75px;resize:vertical}.stories{display:flex;gap:9px;overflow:auto;padding:3px 0 8px}
+.story{height:145px;min-width:100px;border-radius:12px;position:relative;overflow:hidden;background:#d9eee2;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.story img,.story video{position:absolute;width:100%;height:100%;object-fit:cover}.story .label{position:absolute;bottom:7px;left:5px;right:5px;color:#fff;font-size:12px;font-weight:bold;text-shadow:0 1px 5px #000}
+.story.create{background:#e5f3eb;color:var(--g);font-weight:bold;flex-direction:column}
+.post-media{width:100%;max-height:440px;object-fit:contain;background:#eee;border-radius:9px;margin-top:8px}
+.post-actions{display:flex;border-top:1px solid var(--line);margin-top:9px;padding-top:6px;gap:4px}.post-actions button{flex:1;border:0;background:#fff;color:#56606a;padding:9px 2px;font-weight:bold}
+.comment{background:#f0f2f5;padding:9px 11px;border-radius:13px;margin:7px 0;font-size:14px}.comment-form{display:flex;gap:6px;margin-top:8px}.comment-form input{flex:1;min-width:0;border:0;background:#f0f2f5;border-radius:20px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{background:#fff;border-radius:12px;padding:17px 8px;text-align:center;font-weight:bold}.tile b{display:block;font-size:27px;margin-bottom:6px}
+.product{display:flex;gap:10px}.product img{width:95px;height:95px;object-fit:cover;border-radius:9px;background:#eee}
+#auth{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;overflow:auto;padding:22px 14px}
+.authbox{max-width:440px;margin:18px auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 5px 25px #0001}
+.authbrand{text-align:center;color:var(--g);font-size:25px;font-weight:900}.authbrand span{color:var(--r)}
+.authswitch{display:flex;gap:8px;margin:14px 0}.authswitch button{flex:1}
+#viewer{position:fixed;inset:0;background:#111;color:#fff;z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column}
+#viewer img,#viewer video{max-width:100%;max-height:78vh}.close{position:absolute;right:15px;top:12px;background:none;border:0;color:#fff;font-size:28px}
+#toast{position:fixed;bottom:18px;left:8%;width:84%;padding:12px;background:#20252b;color:#fff;border-radius:10px;text-align:center;display:none;z-index:120}
+footer{text-align:center;color:#818891;font-size:11px;padding:20px}
+.hide{display:none!important}
+@media(min-width:700px){main{padding-top:18px}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="mark">🇧🇫</div><h1>BOGANDÉ</h1><strong>MA VILLE</strong><small>1 Ville, 1 Famille !</small></div>
+
+<div id="auth">
+ <div class="authbox">
+  <div class="authbrand">BOGANDÉ <span>– MA VILLE</span></div>
+  <p class="muted" style="text-align:center">La communauté de notre ville 🇧🇫</p>
+  <div class="authswitch"><button class="btn" id="loginTab" onclick="authMode('login')">Connexion</button><button class="btn gray" id="signupTab" onclick="authMode('signup')">Créer un compte</button></div>
+  <div id="loginForm">
+   <h2>Heureux de te revoir !</h2>
+   <input id="loginId" type="text" placeholder="Téléphone ou e-mail">
+   <input id="loginPass" type="password" placeholder="Mot de passe">
+   <button class="btn full" onclick="login()">Se connecter</button>
+   <p class="muted">Mot de passe oublié ? Dans cette version locale, contacte l'administrateur de démonstration ou recrée un compte après avoir effacé les données.</p>
+  </div>
+  <div id="signupForm" class="hide">
+   <h2>Rejoins ta communauté</h2>
+   <input id="suName" type="text" placeholder="Nom complet">
+   <input id="suContact" type="text" placeholder="Téléphone ou e-mail">
+   <input id="suPass" type="password" placeholder="Créer un mot de passe (6 caractères minimum)">
+   <input id="suDistrict" type="text" placeholder="Quartier">
+   <select id="suStatus"><option value="">Choisir ton statut</option><option>Élève</option><option>Professeur</option><option>Parent</option><option>Commerçant</option><option>Autre</option></select>
+   <input id="suDream" type="text" placeholder="Ton rêve ou métier (facultatif)">
+   <button class="btn full" onclick="signup()">Créer mon compte</button>
+   <p class="muted">Prototype : ce compte reste enregistré sur ce téléphone. Il ne permet pas encore une connexion sur d'autres appareils.</p>
+  </div>
+ </div>
+</div>
+
+<header id="appHeader" class="hide">
+ <div class="top"><div class="brand">BOGANDÉ <span>– MA VILLE</span></div><div class="header-actions">
+ <button class="round" onclick="go('messages')">💬</button><button class="round" onclick="go('notifications')">🔔</button><button class="round" onclick="go('menu')">☰</button></div></div>
+ <input class="search" id="search" placeholder="Rechercher dans Bogandé..." oninput="searchPosts(this.value)">
+</header>
+<nav id="nav" class="hide">
+ <button class="active" data-p="home" onclick="go('home')">🏠</button><button data-p="friends" onclick="go('friends')">👥</button><button data-p="market" onclick="go('market')">🛍️</button><button data-p="school" onclick="go('school')">🎓</button><button data-p="profile" onclick="go('profile')">👤</button>
+</nav>
+<main id="appMain" class="hide">
+<section id="home" class="page active">
+ <div class="card"><h2>Bienvenue à Bogandé ! 🌍</h2><div class="muted">Bogandé, 1 Ville, 1 Famille !</div></div>
+ <div class="card"><h3>Stories</h3><div id="stories" class="stories"></div><button class="btn gray full" onclick="newStory()">＋ Ajouter une story</button></div>
+ <div class="card"><div class="row"><div class="avatar" id="smallAvatar">👤</div><textarea id="postText" placeholder="Quoi de neuf à Bogandé ?"></textarea></div><div class="row between" style="margin-top:8px"><label class="btn gray">📷 Photo / vidéo<input id="postFile" type="file" accept="image/*,video/*" hidden></label><button class="btn" onclick="publish()">Publier</button></div><div id="fileName" class="muted"></div></div>
+ <div id="feed"></div>
+</section>
+<section id="profile" class="page"><div class="card"><h2>Mon profil</h2><div class="row"><div class="avatar" id="profileAvatar" style="width:75px;height:75px">👤</div><div><h3 id="profileName"></h3><div id="profileBio" class="muted"></div></div></div><label class="btn gray" style="display:inline-block;margin:12px 0">Changer la photo<input type="file" accept="image/*" hidden onchange="avatarChange(this)"></label><input id="editName" type="text" placeholder="Nom complet"><input id="editDistrict" type="text" placeholder="Quartier"><select id="editStatus"><option>Élève</option><option>Professeur</option><option>Parent</option><option>Commerçant</option><option>Autre</option></select><input id="editDream" type="text" placeholder="Rêve / métier"><button class="btn full" onclick="saveProfile()">Enregistrer</button></div><div class="card"><h3>Mes publications</h3><div id="myPosts"></div></div><div class="card"><button class="btn gray full" onclick="logout()">Se déconnecter</button></div></section>
+<section id="friends" class="page"><div class="card"><h2>Amis et communauté 👥</h2><p class="muted">Les suggestions ci-dessous sont des exemples. Les vrais amis nécessitent une base de données partagée.</p><div id="friendList"></div></div><div class="card"><h3>Groupes</h3><div class="grid"><div class="tile">📚<br>Élèves de Bogandé</div><div class="tile">⚽<br>Jeunesse</div><div class="tile">🤝<br>Entraide</div><div class="tile">🛍️<br>Commerçants</div></div></div></section>
+<section id="messages" class="page"><div class="card"><h2>Messagerie 💬</h2><p class="muted">Messages de démonstration enregistrés sur cet appareil.</p><div id="chat"></div><div class="comment-form"><input id="chatInput" placeholder="Écrire un message..."><button class="btn" onclick="sendChat()">Envoyer</button></div></div></section>
+<section id="market" class="page"><div class="card"><h2>Marché de Bogandé 🛍️</h2><input id="prodName" placeholder="Nom du produit"><input id="prodPrice" placeholder="Prix en FCFA"><input id="prodPhone" placeholder="Téléphone de contact"><label class="btn gray">Photo du produit<input id="prodFile" type="file" accept="image/*" hidden></label><button class="btn full" style="margin-top:10px" onclick="addProduct()">Publier l'annonce</button></div><div id="products"></div></section>
+<section id="school" class="page"><div class="card"><h2>Espace scolaire 🎓</h2><p class="muted">Espace de démonstration. Les cours et les notes réels devront être protégés et publiés par les enseignants autorisés.</p><div class="grid"><div class="tile" onclick="info('Cours')">📖<br>Cours</div><div class="tile" onclick="info('Devoirs')">📝<br>Devoirs</div><div class="tile" onclick="info('Quiz')">❓<br>Quiz</div><div class="tile" onclick="info('Emploi du temps')">🗓️<br>Emploi du temps</div><div class="tile" onclick="info('Annonces')">📢<br>Annonces</div><div class="tile" onclick="info('Notes')">📊<br>Notes</div></div></div></section>
+<section id="notifications" class="page"><div class="card"><h2>Notifications 🔔</h2><div id="notifs">Bienvenue dans ta communauté !</div></div></section>
+<section id="menu" class="page"><div class="card"><h2>Menu</h2><div class="grid"><div class="tile" onclick="go('profile')">👤<br>Profil</div><div class="tile" onclick="go('friends')">👥<br>Amis</div><div class="tile" onclick="go('messages')">💬<br>Messages</div><div class="tile" onclick="go('market')">🛍️<br>Marché</div><div class="tile" onclick="go('school')">🎓<br>École</div><div class="tile" onclick="go('memories')">📸<br>Souvenirs</div><div class="tile" onclick="go('help')">🤝<br>Entraide</div><div class="tile" onclick="go('assistant')">🤖<br>Assistant</div><div class="tile" onclick="go('settings')">⚙️<br>Paramètres</div></div></div></section>
+<section id="memories" class="page"><div class="card"><h2>Souvenirs 📸</h2><div id="memoriesFeed"></div></div></section>
+<section id="help" class="page"><div class="card"><h2>Entraide 🤝</h2><textarea id="helpText" placeholder="Proposer ou demander de l'aide..."></textarea><button class="btn full" onclick="addHelp()">Publier</button><div id="helps"></div></div></section>
+<section id="assistant" class="page"><div class="card"><h2>Assistant 🤖</h2><textarea id="ask" placeholder="Pose ta question..."></textarea><button class="btn full" onclick="ask()">Envoyer</button><p id="answer"></p><p class="muted">Assistant de démonstration non connecté à une IA.</p></div></section>
+<section id="settings" class="page"><div class="card"><h2>Paramètres ⚙️</h2><p class="muted">Version de démonstration. Les données sont conservées dans le navigateur de cet appareil.</p><button class="btn red full" onclick="wipe()">Effacer les données de cette application</button></div></section>
+</main>
+<footer id="foot" class="hide">🇧🇫 BOGANDÉ – MA VILLE · 1 Ville, 1 Famille !</footer>
+<div id="viewer"><button class="close" onclick="closeViewer()">×</button><div id="viewContent"></div><p id="viewText"></p></div><div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Mémoire du téléphone pleine. Choisis un fichier plus léger.");return false}};
+let accounts=read("bm_accounts",[]),user=read("bm_user",null),posts=read("bm_posts",[]),stories=read("bm_stories",[]).filter(s=>Date.now()-s.date<86400000),products=read("bm_products",[]),chats=read("bm_chats",[]),helps=read("bm_helps",[]);
+let postFile=null,productFile=null;
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function authMode(m){$("loginForm").classList.toggle("hide",m!=="login");$("signupForm").classList.toggle("hide",m!=="signup");$("loginTab").className=m==="login"?"btn":"btn gray";$("signupTab").className=m==="signup"?"btn":"btn gray"}
+function signup(){
+ const name=$("suName").value.trim(),contact=$("suContact").value.trim(),pass=$("suPass").value,district=$("suDistrict").value.trim(),status=$("suStatus").value;
+ if(!name||!contact||pass.length<6||!district||!status){toast("Remplis les champs. Mot de passe : 6 caractères minimum.");return}
+ if(accounts.some(a=>a.contact.toLowerCase()===contact.toLowerCase())){toast("Ce téléphone ou e-mail est déjà utilisé sur cet appareil.");return}
+ user={id:Date.now(),name,contact,pass,district,status,dream:$("suDream").value.trim(),avatar:""};
+ accounts.push(user);if(save("bm_accounts",accounts)&&save("bm_user",user)){enterApp();toast("Compte créé sur cet appareil !")}
+}
+function login(){const id=$("loginId").value.trim().toLowerCase(),pass=$("loginPass").value;const found=accounts.find(a=>a.contact.toLowerCase()===id&&a.pass===pass);if(!found){toast("Identifiants incorrects ou compte absent sur ce téléphone.");return}user=found;save("bm_user",user);enterApp()}
+function enterApp(){$("auth").style.display="none";["appHeader","nav","appMain","foot"].forEach(id=>$(id).classList.remove("hide"));refresh();go("home")}
+function logout(){user=null;save("bm_user",null);$("appHeader").classList.add("hide");$("nav").classList.add("hide");$("appMain").classList.add("hide");$("foot").classList.add("hide");$("auth").style.display="block";authMode("login")}
+function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===id));if(id==="profile")renderProfile();if(id==="messages")renderChat();if(id==="market")renderProducts();if(id==="memories")renderMemories();if(id==="help")renderHelps()}
+function fileToData(file,max,cb){if(!file)return;if(file.size>max){toast("Fichier trop lourd. Choisis un fichier plus petit.");return}const r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>toast("Lecture du fichier impossible.");r.readAsDataURL(file)}
+function compress(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.68))};im.src=r.result};r.readAsDataURL(file)}
+function setAvatar(el,data){el.replaceChildren();if(data){const im=document.createElement("img");im.src=data;el.append(im)}else el.textContent="👤"}
+function refresh(){if(!user)return;$("profileName").textContent=user.name;$("profileBio").textContent=[user.status,user.district,user.dream].filter(Boolean).join(" · ");$("editName").value=user.name;$("editDistrict").value=user.district;$("editStatus").value=user.status;$("editDream").value=user.dream;setAvatar($("profileAvatar"),user.avatar);setAvatar($("smallAvatar"),user.avatar);renderStories();renderFeed();renderProducts();renderFriends()}
+function saveProfile(){user.name=$("editName").value.trim()||user.name;user.district=$("editDistrict").value.trim();user.status=$("editStatus").value;user.dream=$("editDream").value.trim();save("bm_user",user);accounts=accounts.map(a=>a.id===user.id?user:a);save("bm_accounts",accounts);refresh();toast("Profil enregistré.")}
+function avatarChange(inp){const f=inp.files[0];if(f)compress(f,d=>{user.avatar=d;save("bm_user",user);accounts=accounts.map(a=>a.id===user.id?user:a);save("bm_accounts",accounts);refresh()})}
+$("postFile").onchange=e=>{postFile=e.target.files[0];$("fileName").textContent=postFile?.name||""};
+function publish(){const text=$("postText").value.trim();if(!text&&!postFile)return toast("Écris un message ou choisis un média.");const done=media=>{posts.unshift({id:Date.now(),uid:user.id,name:user.name,text,media,avatar:user.avatar,date:Date.now(),likes:[],comments:[]});if(save("bm_posts",posts)){$("postText").value="";$("postFile").value="";$("fileName").textContent="";postFile=null;renderFeed();toast("Publication ajoutée !")}};if(postFile){if(postFile.type.startsWith("image/"))compress(postFile,done);else if(postFile.type.startsWith("video/"))fileToData(postFile,650000,done);else toast("Choisis une image ou une vidéo.")}else done("")}
+function node(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function renderFeed(list=posts){const box=$("feed");box.replaceChildren();if(!list.length){box.append(node("div","card","Aucune publication pour le moment. Lance la conversation !"));return}list.forEach(p=>{const c=node("article","card"),head=node("div","row"),av=node("div","avatar");setAvatar(av,p.avatar);const who=node("div");who.append(node("b","",p.name),node("div","muted",new Date(p.date).toLocaleString("fr-FR")));head.append(av,who);c.append(head);if(p.text)c.append(node("p","",p.text));if(p.media){if(p.media.startsWith("data:video")){const v=node("video","post-media");v.src=p.media;v.controls=true;c.append(v)}else{const im=node("img","post-media");im.src=p.media;c.append(im)}}c.append(node("div","muted",(p.likes||[]).length+" réaction(s) · "+(p.comments||[]).length+" commentaire(s)"));const acts=node("div","post-actions");[["👍 J’aime","like"],["❤️ J’adore","love"],["💬 Commenter","comment"],["↗ Partager","share"]].forEach(([label,action])=>{const b=node("button","",label);b.onclick=()=>{if(action==="like"||action==="love")react(p.id,action);if(action==="comment")c.querySelector(".comment-form input").focus();if(action==="share")share(p)};acts.append(b)});c.append(acts);(p.comments||[]).forEach(x=>{const d=node("div","comment");d.append(node("b","",x.name+" : "),document.createTextNode(x.text));c.append(d)});const form=node("div","comment-form"),input=node("input");input.placeholder="Écrire un commentaire...";const send=node("button","btn","Envoyer");send.onclick=()=>comment(p.id,input.value);form.append(input,send);c.append(form);if(p.uid===user?.id){const del=node("button","btn gray","Supprimer ma publication");del.style.marginTop="8px";del.onclick=()=>{if(confirm("Supprimer cette publication ?")){posts=posts.filter(x=>x.id!==p.id);save("bm_posts",posts);renderFeed()}};c.append(del)}box.append(c)})}
+function react(id,t){const p=posts.find(x=>x.id===id);if(!p)return;p.likes=p.likes||[];const i=p.likes.indexOf(t);i<0?p.likes.push(t):p.likes.splice(i,1);save("bm_posts",posts);renderFeed()}
+function comment(id,t){t=t.trim();if(!t)return;const p=posts.find(x=>x.id===id);p.comments.push({name:user.name,text:t});save("bm_posts",posts);renderFeed()}
+async function share(p){const text=p.name+" : "+p.text;if(navigator.share){try{await navigator.share({title:"Bogandé – Ma Ville",text})}catch(e){}}else toast("Partage non disponible dans ce navigateur.")}
+function newStory(){const choice=prompt("Écris une story texte, ou tape PHOTO pour ajouter une photo/vidéo.");if(choice===null)return;if(choice.trim().toUpperCase()==="PHOTO"){const inp=document.createElement("input");inp.type="file";inp.accept="image/*,video/*";inp.onchange=()=>{const f=inp.files[0];if(!f)return;const done=m=>{stories.unshift({id:Date.now(),uid:user.id,name:user.name,text:"",media:m,date:Date.now()});if(save("bm_stories",stories))renderStories()};if(f.type.startsWith("image/"))compress(f,done);else fileToData(f,600000,done)};inp.click()}else if(choice.trim()){stories.unshift({id:Date.now(),uid:user.id,name:user.name,text:choice.trim(),media:"",date:Date.now()});if(save("bm_stories",stories))renderStories()}}
+function renderStories(){const box=$("stories");box.replaceChildren();const add=node("div","story create","＋\nAjouter");add.onclick=newStory;box.append(add);stories.forEach(s=>{const d=node("div","story");if(s.media){if(s.media.startsWith("data:video")){const v=node("video");v.src=s.media;d.append(v)}else{const im=node("img");im.src=s.media;d.append(im)}}else d.style.background="#087443";d.append(node("div","label",s.name));d.onclick=()=>viewStory(s);box.append(d)})}
+function viewStory(s){const box=$("viewContent");box.replaceChildren();if(s.media){if(s.media.startsWith("data:video")){const v=node("video");v.src=s.media;v.controls=true;v.autoplay=true;box.append(v)}else{const im=node("img");im.src=s.media;box.append(im)}}$("viewText").textContent=s.name+" · "+s.text;$("viewer").style.display="flex"}
+function closeViewer(){$("viewer").style.display="none";$("viewContent").replaceChildren()}
+function renderProfile(){refresh();const box=$("myPosts");box.replaceChildren();posts.filter(p=>p.uid===user.id).forEach(p=>box.append(node("div","comment",p.text||"Publication avec média")))}
+function renderFriends(){const box=$("friendList");box.replaceChildren();accounts.filter(a=>a.id!==user.id).forEach(a=>{const d=node("div","row");d.style.margin="10px 0";const av=node("div","avatar");setAvatar(av,a.avatar);const info=node("div");info.append(node("b","",a.name),node("div","muted",a.district+" · "+a.status));d.append(av,info);box.append(d)});if(!box.children.length)box.append(node("p","muted","Aucun autre compte local. Les autres habitants devront créer leur compte sur cet appareil dans cette démo."))}
+function sendChat(){const t=$("chatInput").value.trim();if(!t)return;chats.push({uid:user.id,name:user.name,text:t,date:Date.now()});if(save("bm_chats",chats)){$("chatInput").value="";renderChat()}}
+function renderChat(){const box=$("chat");box.replaceChildren();chats.forEach(m=>{const d=node("div","comment");d.append(node("b","",m.name+" : "),document.createTextNode(m.text));box.append(d)})}
+$("prodFile").onchange=e=>productFile=e.target.files[0];
+function addProduct(){const name=$("prodName").value.trim(),price=$("prodPrice").value.trim();if(!name||!price)return toast("Ajoute le nom et le prix.");const done=photo=>{products.unshift({id:Date.now(),name,price,phone:$("prodPhone").value.trim(),photo,seller:user.name});if(save("bm_products",products)){["prodName","prodPrice","prodPhone"].forEach(id=>$(id).value="");renderProducts();toast("Annonce ajoutée.")}};if(productFile){if(productFile.type.startsWith("image/"))compress(productFile,done);else toast("Choisis une photo.")}else done("")}
+function renderProducts(){const box=$("products");box.replaceChildren();if(!products.length){box.append(node("div","card","Aucune annonce pour le moment."));return}products.forEach(p=>{const c=node("div","card"),r=node("div","product");if(p.photo){const im=node("img");im.src=p.photo;r.append(im)}const inf=node("div");inf.append(node("h3","",p.name),node("b","",p.price+" FCFA"),node("div","muted","Vendeur : "+p.seller),node("div","muted",p.phone?"Contact : "+p.phone:"Contact non indiqué"));r.append(inf);c.append(r);box.append(c)})}
+function renderMemories(){const box=$("memoriesFeed");box.replaceChildren();posts.filter(p=>p.media).forEach(p=>{const c=node("div","card");c.append(node("b","",p.name));const im=node("img","post-media");im.src=p.media;c.append(im);box.append(c)})}
+function addHelp(){const t=$("helpText").value.trim();if(!t)return;helps.unshift({name:user.name,text:t});if(save("bm_helps",helps)){$("helpText").value="";renderHelps()}}
+function renderHelps(){const box=$("helps");box.replaceChildren();helps.forEach(h=>{const d=node("div","comment");d.append(node("b","",h.name+" : "),document.createTextNode(h.text));box.append(d)})}
+function ask(){const q=$("ask").value.trim();if(q)$("answer").textContent="Merci pour ta question ! L'assistant intelligent sera connecté dans une prochaine version. Pour l'instant, demande de l'aide à la communauté."}
+function info(name){toast(name+" sera disponible dans la version connectée.")}
+function searchPosts(q){q=q.trim().toLowerCase();if(!q){renderFeed();return}renderFeed(posts.filter(p=>p.text.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)))}
+function wipe(){if(!confirm("Effacer les comptes et toutes les données locales ?"))return;["bm_accounts","bm_user","bm_posts","bm_stories","bm_products","bm_chats","bm_helps"].forEach(k=>localStorage.removeItem(k));location.reload()}
+if(user&&accounts.some(a=>a.id===user.id)){enterApp()}else{$("auth").style.display="block";authMode("login")}
+</script>
+</body>
+</html>
